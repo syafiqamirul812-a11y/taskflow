@@ -1,65 +1,84 @@
-import Image from "next/image";
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-[#f5f4f0] flex">
+
+      {/* Left Side — Branding */}
+      <div className="w-1/2 bg-[#1a1a1a] text-white flex flex-col justify-between p-12 min-h-screen">
+        {/* Logo */}
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 bg-[#f5c842] rounded-lg flex items-center justify-center text-black font-black text-sm">
+            T
+          </div>
+          <span className="font-black text-lg tracking-tight">TaskFlow</span>
+        </div>
+
+        {/* Main Text */}
+        <div>
+          <h1 className="text-5xl font-black leading-tight mb-6">
+            Get things<br />
+            <span className="text-[#f5c842]">done.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-gray-400 text-lg leading-relaxed max-w-sm">
+            A simple, powerful task manager that helps you stay focused and organized every day.
           </p>
+
+          {/* Features */}
+          <div className="flex flex-col gap-3 mt-10">
+            {[
+              '✓ Create and manage tasks easily',
+              '✓ Track your progress in real time',
+              '✓ Your data saved securely in the cloud',
+            ].map((f) => (
+              <div key={f} className="flex items-center gap-3 text-sm text-gray-400">
+                <span className="text-[#f5c842]">{f.split(' ')[0]}</span>
+                <span>{f.slice(2)}</span>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Footer */}
+        <p className="text-gray-600 text-xs">© 2026 TaskFlow. Built with Next.js</p>
+      </div>
+
+      {/* Right Side — CTA */}
+      <div className="w-1/2 flex flex-col items-center justify-center px-12">
+        <div className="w-full max-w-sm">
+          <h2 className="text-3xl font-black text-[#1a1a1a] mb-2">Welcome!</h2>
+          <p className="text-gray-500 mb-10">Sign in or create an account to get started.</p>
+
+          <div className="flex flex-col gap-3">
+            <Link
+              href="/signup"
+              className="w-full py-4 bg-[#1a1a1a] hover:bg-black text-white rounded-2xl font-bold text-center transition shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+            >
+              Create Free Account →
+            </Link>
+            <Link
+              href="/login"
+              className="w-full py-4 bg-white border-2 border-black/10 hover:border-black/20 text-[#1a1a1a] rounded-2xl font-bold text-center transition"
+            >
+              Log In
+            </Link>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-4 mt-12">
+            {[
+              { value: '100%', label: 'Free' },
+              { value: '∞', label: 'Tasks' },
+              { value: '24/7', label: 'Access' },
+            ].map((s) => (
+              <div key={s.label} className="text-center">
+                <p className="text-2xl font-black text-[#1a1a1a]">{s.value}</p>
+                <p className="text-xs text-gray-400 mt-1">{s.label}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
